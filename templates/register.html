@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>University Feedback System</title>
+  <link rel="stylesheet" href="{{url_for('static',filename='stylesheet.css')}}">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    .container {
+      background: #fff;
+      width: 900px;
+      max-width: 95%;
+      border-radius: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      /* allow stacking */
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+
+    .main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 0;
+      min-height: calc(80vh - 100px)
+    }
+
+    /* Left Panel */
+    .left-panel {
+      flex: 1 1 300px;
+      min-width: 200px;
+      max-width: 400px;
+      background: linear-gradient(to bottom, #0242b3, #06b5ff);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+      position: relative;
+    }
+
+    .welcome-box {
+      text-align: center;
+    }
+
+    .welcome-box .icon {
+      font-size: 50px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-box h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .welcome-box p {
+      font-size: 14px;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    /* Right Panel */
+    .right-panel {
+      flex: 2;
+      padding: 40px;
+      background: #f9f9f9;
+      position: relative;
+    }
+
+
+    .form-title {
+      text-align: center;
+      margin-top: 50px;
+      margin-bottom: 25px;
+      font-size: 22px;
+      color: #333;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 10px 0 20px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #6a11cb;
+      background: linear-gradient(to right, #2575fc, #6a11cb);
+      border: none;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+    }
+
+    .login-prompt {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    a {
+      color: #2575fc;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+      }
+
+      .left-panel,
+      .right-panel {
+        max-width: 100%;
+        border-radius: 0;
+        padding: 20px;
+      }
+
+      .right-panel {
+        margin-top: 10px;
+      }
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 90%;
+      padding: 10px 12px;
+      margin: 10px 0 20px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 94%;
+      padding: 12px;
+      background: #6a11cb;
+      background: linear-gradient(to right, #2575fc, #6a11cb);
+      border: none;
+      border-radius: 5px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    @media (max-width: 480px) {
+
+      .welcome-box h2 {
+        font-size: 20px;
+      }
+
+      .welcome-box p {
+        font-size: 12px;
+      }
+
+      input[type="text"],
+      input[type="password"],
+      button {
+        font-size: 12px;
+        padding: 8px;
+      }
+
+      .main {
+        min-height: auto;
+        padding: 10px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">🎓 Maharshi Dayanand University</div>
+    <nav>
+      <a href="{{ url_for('admin_login') }}">Admin Login</a>
+      <a href="{{ url_for('login') }}">User Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    </nav>
+  </header>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Welcome To Maharshi Dayanand University Feedback System</h1>
+      <p>Manage student feedback data easily and efficiently with our simple system.</p>
+    </div>
+  </section>
+
+  <div class="main">
+    <div class="container">
+      <!-- Left Side -->
+      <div class="left-panel">
+        <div class="welcome-box">
+          <div class="icon">🚀</div>
+          <h2>Welcome</h2>
+          <p>University Feedback<br> System</p>
+        </div>
+      </div>
+
+      <!-- Right Side -->
+      <div class="right-panel">
+        <h2 class="form-title">Student Registration Form</h2>
+        <form method="post">
+          Username: <input type="text" name="username" required><br><br>
+          Password: <input type="password" name="password" required><br><br>
+          <button type="submit">Register</button>
+        </form>
+        <p class="login-prompt">Already registered? <a href="/login">Login here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 University Feedback System | All Rights Reserved</p>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin - Feedbacks</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      margin: 0;
+      background: #f8f9fa;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* Table container for responsiveness */
+    .table-container {
+      width: 100%;
+      overflow-x: auto; /* Horizontal scroll for small screens */
+      -webkit-overflow-scrolling: touch;
+      background: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px; /* Prevent columns from squishing too much */
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+      font-size: 14px;
+      white-space: nowrap; /* Prevent text breaking inside cells */
+    }
+
+    th {
+      background-color: #f2f2f2;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+
+    /* Mobile view adjustments */
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      th, td {
+        font-size: 12px;
+        padding: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h2>All Feedbacks</h2>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Name</th>
+          <th>Department</th>
+          <th>Year</th>
+          <th>Cleanliness</th>
+          <th>Classroom</th>
+          <th>Library</th>
+          <th>Faculty</th>
+          <th>Teaching</th>
+          <th>Hostel</th>
+          <th>Administration</th>
+          <th>Activities</th>
+          <th>Overall</th>
+          <th>Suggestions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for feedback in feedbacks %}
+        <tr>
+          {% for item in feedback %}
+          <td>{{ item }}</td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
